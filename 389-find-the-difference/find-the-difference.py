@@ -1,12 +1,12 @@
 class Solution:
     def findTheDifference(self, s: str, t: str) -> str:
-        s = sorted(s)
-        t = sorted(t)
+        total = 0
 
-        i = 0
-        while i < len(s):
-            if t[i] != s[i]:
-                return t[i]
-            i = i + 1
-        return t[i]
+        for i in t:
+            total += ord(i)
+
+        for i in s:
+            total -= ord(i)
+
+        return chr(total)
             
